@@ -1,0 +1,20 @@
+xirang-lock: 1
+top: to2610-yolo26n
+packages:
+- name: to2610-yolo26n
+  version: 0.1.0
+  kind: ip
+  source:
+    path: to2610-yolo26n
+  digest: sha256:db685c7df1126ba021b0ec728a219426
+  rtl_order:
+  - rtl/to2610_yolo26n.sv
+  - rtl/yolo26n_core.sv
+- name: yolo26n
+  version: 0.1.0
+  kind: ip
+  source:
+    path: yolo26n
+  digest: sha256:f9e219de7cd07ac03fe0540fa7c68527
+  rtl_order:
+  - rtl/yolo26n_core.sv

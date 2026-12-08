@@ -1,0 +1,75 @@
+name: to2610-yolo26n
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: sv
+identity:
+  slug: to2610-yolo26n
+  display_name: YOLO26n object detection shuttle
+  category: soc
+  subcategories:
+  - vision
+  - npu
+  maturity: simulated
+  summary: MPC-Frame inference shuttle wrapping the quantized YOLO26n INT4/INT8 streaming accelerator.
+contract:
+  version: 1
+  ctrl:
+    shape: none
+    aw: 32
+    dw: 32
+deps:
+  yolo26n: ^0.1
+emit:
+- kind: foreign
+  lang: sv
+  top: to2610_yolo26n
+  rtl:
+  - rtl/yolo26n_core.sv
+  - rtl/to2610_yolo26n.sv
+  clock:
+    port: clk
+  reset:
+    port: rst_n
+    active: low
+    sync: false
+  ports:
+  - endpoint: infer_io
+    kind: physical
+    type: Yolo26nStreamIO
+    map:
+      start_i: start_i
+      busy_o: busy_o
+      done_o: done_o
+      out_valid_o: out_valid_o
+      out_idx_o: out_idx_o
+      out_data_o: out_data_o
+asic:
+  top: to2610_yolo26n
+  frame: mpc
+  mhz: 50
+  flow: syn_sta
+  pads:
+  - cfg_we
+  - cfg_addr
+  - cfg_wdata
+  - act_we
+  - act_addr
+  - act_wdata
+  - start_i
+  - busy_o
+  - done_o
+  - out_valid_o
+  - out_idx_o
+  - out_data_o
+tasks:
+  chip:
+    desc: Run MPC-Frame Verilator end-to-end YOLO26n verification
+    run: bash htest/chip.sh {{out}}
+    timeout: 600
+test:
+  upstream:
+  - { name: chip, task: chip, timeout: 600 }
+targets:
+  foreign:
+    driver: foreign
